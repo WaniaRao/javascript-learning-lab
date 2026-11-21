@@ -2,234 +2,33 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>DOM Traversal Practice</title>
+    <title>Quiz App</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div id="main">
+    <div class="quiz-container">
 
-    <h1>DOM Traversal Practice</h1>
+        <h1>JavaScript Quiz</h1>
+        <p id="questionNumber">Question 1 of 5</p>
 
-    <!-- SCHOOL SECTION -->
-    <div id="school">
-        <h2>School</h2>
+        <h2 id="question">Question will appear here</h2>
 
-        <div id="class1">
-            <h3>Class One</h3>
-
-            <div id="student1">
-                <p>Ali</p>
-                <span>Roll No 101</span>
-            </div>
-
-            <div id="student2">
-                <p>Ahmed</p>
-                <span>Roll No 102</span>
-            </div>
-
-            <div id="student3">
-                <p>Sara</p>
-                <span>Roll No 103</span>
-            </div>
+        <div id="options">
+            <button class="option" onclick="checkAnswer(0)"></button>
+            <button class="option" onclick="checkAnswer(1)"></button>
+            <button class="option" onclick="checkAnswer(2)"></button>
+            <button class="option" onclick="checkAnswer(3)"></button>
         </div>
 
-        <div id="class2">
-            <h3>Class Two</h3>
+        <p id="result"></p>
 
-            <div id="student4">
-                <p>Ayesha</p>
-                <span>Roll No 201</span>
-            </div>
+        <button id="nextBtn" onclick="nextQuestion()">Next Question</button>
 
-            <div id="student5">
-                <p>Usman</p>
-                <span>Roll No 202</span>
-            </div>
-        </div>
+        <h2 id="score"></h2>
+
     </div>
 
-
-    <!-- SHOPPING SECTION -->
-    <div id="shopping">
-        <h2>Shopping Store</h2>
-
-        <div id="electronics">
-
-            <div id="mobile">
-                <h3>Mobile</h3>
-                <p>Price 50000</p>
-                <button>Buy Mobile</button>
-            </div>
-
-            <div id="laptop">
-                <h3>Laptop</h3>
-                <p>Price 100000</p>
-                <button>Buy Laptop</button>
-            </div>
-
-            <div id="tablet">
-                <h3>Tablet</h3>
-                <p>Price 30000</p>
-                <button>Buy Tablet</button>
-            </div>
-
-        </div>
-
-        <div id="clothes">
-
-            <div id="shirt">
-                <h3>Shirt</h3>
-                <p>Price 2000</p>
-            </div>
-
-            <div id="trouser">
-                <h3>Trouser</h3>
-                <p>Price 3000</p>
-            </div>
-
-        </div>
-    </div>
-
-
-    <!-- FAMILY SECTION -->
-    <div id="family">
-        <h2>Family Tree</h2>
-
-        <div id="grandparents">
-
-            <div id="grandfather">
-                <h3>Grandfather</h3>
-                <p>Age 70</p>
-            </div>
-
-            <div id="grandmother">
-                <h3>Grandmother</h3>
-                <p>Age 65</p>
-            </div>
-
-        </div>
-
-        <div id="parents">
-
-            <div id="father">
-                <h3>Father</h3>
-                <p>Age 45</p>
-            </div>
-
-            <div id="mother">
-                <h3>Mother</h3>
-                <p>Age 40</p>
-            </div>
-
-        </div>
-
-        <div id="children">
-
-            <div id="brother">
-                <h3>Brother</h3>
-                <p>Age 20</p>
-            </div>
-
-            <div id="sister">
-                <h3>Sister</h3>
-                <p>Age 17</p>
-            </div>
-
-        </div>
-    </div>
-
-
-    <!-- RESTAURANT SECTION -->
-    <div id="restaurant">
-        <h2>Restaurant Menu</h2>
-
-        <div id="fastfood">
-
-            <div id="burger">
-                <h3>Burger</h3>
-                <p>Price 500</p>
-            </div>
-
-            <div id="pizza">
-                <h3>Pizza</h3>
-                <p>Price 1200</p>
-            </div>
-
-            <div id="fries">
-                <h3>Fries</h3>
-                <p>Price 300</p>
-            </div>
-
-        </div>
-
-        <div id="drinks">
-
-            <div id="juice">
-                <h3>Juice</h3>
-                <p>Price 200</p>
-            </div>
-
-            <div id="coffee">
-                <h3>Coffee</h3>
-                <p>Price 400</p>
-            </div>
-
-        </div>
-    </div>
-
-
-    <!-- UNIVERSITY SECTION -->
-    <div id="university">
-        <h2>University Portal</h2>
-
-        <div id="students">
-
-            <div id="studentA">
-                <h3>Student A</h3>
-
-                <div id="detailsA">
-                    <p>Name Ali</p>
-                    <p>Roll No 101</p>
-                    <p>Department CS</p>
-                </div>
-            </div>
-
-            <div id="studentB">
-                <h3>Student B</h3>
-
-                <div id="detailsB">
-                    <p>Name Sara</p>
-                    <p>Roll No 102</p>
-                    <p>Department IT</p>
-                </div>
-            </div>
-
-        </div>
-
-        <div id="teachers">
-
-            <div id="teacherA">
-                <h3>Teacher A</h3>
-                <p>Ahmed</p>
-            </div>
-
-            <div id="teacherB">
-                <h3>Teacher B</h3>
-                <p>Ayesha</p>
-            </div>
-
-        </div>
-    </div>
-
-
-    <!-- FOOTER -->
-    <div id="footer">
-        <h2>Footer Section</h2>
-        <p>Thank You</p>
-    </div>
-
-</div>
-
+    <script src="script.js"></script>
 </body>
 </html>

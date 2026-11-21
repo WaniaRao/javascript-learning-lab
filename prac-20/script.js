@@ -1,99 +1,145 @@
 
-// 1. School ka parent
-let a1 = document.getElementById("school");
-console.log("1. School Parent:", a1.parentNode);
+var questions = [
+    {
+        question: "What does HTML stand for?",
+        options: [
+            "Hyper Text Markup Language",
+            "High Text Machine Language",
+            "Hyper Tool Multi Language",
+            "Home Text Markup Language"
+        ],
+        answer: 0
+    },
 
+    {
+        question: "Which language is used for styling websites?",
+        options: [
+            "HTML",
+            "CSS",
+            "JavaScript",
+            "Python"
+        ],
+        answer: 1
+    },
 
-// 2. Class1 ke children
-let a2 = document.getElementById("class1");
-console.log("2. Class1 Children:", a2.children);
+    {
+        question: "Which keyword is used to declare a variable?",
+        options: [
+            "print",
+            "style",
+            "var",
+            "color"
+        ],
+        answer: 2
+    },
 
+    {
+        question: "Which symbol is used for comments in JavaScript?",
+        options: [
+            "//",
+            "##",
+            "<!--",
+            "**"
+        ],
+        answer: 0
+    },
 
-// 3. Student1 ka next sibling
-let a3 = document.getElementById("student1");
-console.log("3. Student1 Next Sibling:", a3.nextElementSibling);
+    {
+        question: "Which method displays a message in the console?",
+        options: [
+            "alert()",
+            "console.log()",
+            "document.write()",
+            "prompt()"
+        ],
+        answer: 1
+    }
+];
 
+var currentQuestion = 0;
+var score = 0;
+var answered = false;
 
-// 4. Student3 ka previous sibling
-let a4 = document.getElementById("student3");
-console.log("4. Student3 Previous Sibling:", a4.previousElementSibling);
+var question = document.getElementById("question");
+var options = document.getElementsByClassName("option");
+var result = document.getElementById("result");
+var nextBtn = document.getElementById("nextBtn");
 
+function showQuestion() {
 
-// 5. Student2 ka parent
-let a5 = document.getElementById("student2");
-console.log("5. Student2 Parent:", a5.parentNode);
+    answered = false;
 
+    result.innerHTML = "";
 
-// 6. Student4 ka parent ka parent
-let a6 = document.getElementById("student4");
-console.log("6. Student4 Grand Parent:", a6.parentNode.parentNode);
+    nextBtn.style.display = "none";
 
+    question.innerHTML = questions[currentQuestion].question;
 
-// 7. Electronics ka first child
-let a7 = document.getElementById("electronics");
-console.log("7. Electronics First Child:", a7.firstElementChild);
+    document.getElementById("questionNumber").innerHTML =
+        "Question " + (currentQuestion + 1) + " of " + questions.length;
 
+    for (var i = 0; i < 4; i++) {
+        options[i].innerHTML = questions[currentQuestion].options[i];
+        options[i].disabled = false;
+        options[i].style.background = "#393354";
+    }
+}
 
-// 8. Mobile ka next sibling
-let a8 = document.getElementById("mobile");
-console.log("8. Mobile Next Sibling:", a8.nextElementSibling);
+function checkAnswer(selected) {
 
+    if (answered == true) {
+        return;
+    }
 
-// 9. Tablet ka previous sibling
-let a9 = document.getElementById("tablet");
-console.log("9. Tablet Previous Sibling:", a9.previousElementSibling);
+    answered = true;
 
+    var correct = questions[currentQuestion].answer;
 
-// 10. Shirt ka parent
-let a10 = document.getElementById("shirt");
-console.log("10. Shirt Parent:", a10.parentNode);
+    if (selected == correct) {
+        score++;
+        result.innerHTML = "Correct Answer!";
+        result.style.color = "#4ade80";
+    } else {
+        result.innerHTML = "Wrong Answer!";
+        result.style.color = "#fb7185";
+    }
 
+    for (var i = 0; i < 4; i++) {
 
-// 11. Grandfather ka next sibling
-let a11 = document.getElementById("grandfather");
-console.log("11. Grandfather Next Sibling:", a11.nextElementSibling);
+        options[i].disabled = true;
 
+        if (i == correct) {
+            options[i].style.background = "#15803d";
+        } else if (i == selected) {
+            options[i].style.background = "#be123c";
+        }
+    }
 
-// 12. Mother ka previous sibling
-let a12 = document.getElementById("mother");
-console.log("12. Mother Previous Sibling:", a12.previousElementSibling);
+    nextBtn.style.display = "inline-block";
+}
 
+function nextQuestion() {
 
-// 13. Brother ka parent
-let a13 = document.getElementById("brother");
-console.log("13. Brother Parent:", a13.parentNode);
+    currentQuestion++;
 
+    if (currentQuestion < questions.length) {
+        showQuestion();
+    } else {
 
-// 14. Burger ka next sibling
-let a14 = document.getElementById("burger");
-console.log("14. Burger Next Sibling:", a14.nextElementSibling);
+        question.innerHTML = "Quiz Completed!";
 
+        document.getElementById("options").style.display = "none";
 
-// 15. Fries ka parent
-let a15 = document.getElementById("fries");
-console.log("15. Fries Parent:", a15.parentNode);
+        document.getElementById("questionNumber").style.display = "none";
 
+        result.innerHTML = "";
 
-// 16. Coffee ka previous sibling
-let a16 = document.getElementById("coffee");
-console.log("16. Coffee Previous Sibling:", a16.previousElementSibling);
+        nextBtn.style.display = "none";
 
+        document.getElementById("score").innerHTML =
+            "Your Score: " + score + " / " + questions.length;
 
-// 17. DetailsA ka parent
-let a17 = document.getElementById("detailsA");
-console.log("17. DetailsA Parent:", a17.parentNode);
+    }
+}
 
-
-// 18. StudentB ka next sibling
-let a18 = document.getElementById("studentB");
-console.log("18. StudentB Next Sibling:", a18.nextElementSibling);
-
-
-// 19. Teachers ke children
-let a19 = document.getElementById("teachers");
-console.log("19. Teachers Children:", a19.children);
-
-
-// 20. Main ka last element child
-let a20 = document.getElementById("main");
-console.log("20. Main Last Child:", a20.lastElementChild);
+showQuestion();
